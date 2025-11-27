@@ -37,13 +37,16 @@ export class UpdateTelephone implements OnInit {
     console.log(this.currentTelephone);
     this.currentTelephone = this.telephoneService.consulterTelephone(this.activatedRoute.snapshot.params['id']);
     this.updatedSatId = this.currentTelephone.statut.idSat;
+    const date = new Date(this.currentTelephone.dateCreation);
+    const formattedDate = date.toISOString().substring(0, 10);
     this.myForm = this.formBuilder.group({
       idtel: [this.currentTelephone.idtel, Validators.required],
       logoTel: [this.currentTelephone.logoTel, Validators.required],
       nomTel: [this.currentTelephone.nomTel, Validators.required],
       desTEL: [this.currentTelephone.desTEL, Validators.required],
       prixTel: [this.currentTelephone.prixTel, [Validators.required, Validators.min(0)]],
-      dateCreation: [this.currentTelephone.dateCreation, Validators.required],
+      dateCreation: [formattedDate, Validators.required],
+
       statut: [this.currentTelephone.statut.idSat, Validators.required],
       emailtel: [this.currentTelephone.emailtel, [Validators.required, Validators.email]],
     }, { updateOn: 'change' });
@@ -58,10 +61,12 @@ export class UpdateTelephone implements OnInit {
     this.currentTelephone.prixTel = formValues.prixTel;
     this.currentTelephone.dateCreation = formValues.dateCreation;
     this.currentTelephone.emailtel = formValues.emailtel;
-    this.currentTelephone.statut = this.telephoneService.consulterCategorie(formValues.statut);
-    this.currentTelephone.statut = this.telephoneService.consulterCategorie(this.updatedSatId);
-
+    this.currentTelephone.statut =
+      this.telephoneService.consulterCategorie(formValues.statut);
     this.telephoneService.updateTelephone(this.currentTelephone);
     this.router.navigate(['telephoness']);
   }
+
 }
+
+

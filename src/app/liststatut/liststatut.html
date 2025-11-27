@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+        <app-update-statut [statut]="updatedsat" [ajout]="ajout" (statutUpdated)="StatutUpdated($event)">
+        </app-update-statut>
+      </div>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom Status</th>
+          </tr>
+        </thead>
+        @for(sat of Statuts; track sat.idSat)
+        {
+        <tbody>
+          <tr>
+            <td>{{sat.idSat}}</td>
+            <td>{{sat.nomSat}}</td>
+            <td>
+              <button class="btn btn-success" (click)="selectstatut(sat)">Editer</button>
+            </td>
+          </tr>
+        </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>

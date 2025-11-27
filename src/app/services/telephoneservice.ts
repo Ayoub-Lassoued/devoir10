@@ -90,8 +90,19 @@ export class TelephoneService {
     }
 
 
+    ajouterstatut(s: Statut) {
+        this.Statuts.push(s);
+    }
 
-
+    updatestatut(s: Statut) {
+        const index = this.Statuts.findIndex(x => x.idSat === s.idSat);
+        if (index !== -1) {
+            this.Statuts[index] = s;
+        }
+    }
 
 }
+
+
+
 

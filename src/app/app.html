@@ -19,12 +19,14 @@
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
             @if(auth.isAdmin()){
             <li><a class="dropdown-item" routerLink="/add_telephone">Ajouter</a> </li>
+            <li><a class="dropdown-item" routerLink="/liststatu">Gestion des Status</a></li>
 
             }
 
             <li><a class="dropdown-item" href="">Lister</a></li>
             <a class="dropdown-item" routerLink="/rechercheparStatut">Recherche par statut</a>
             <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
+
           </ul>
         </li>
       </ul>

@@ -8,6 +8,7 @@ import { Login } from './login/login';
 import { Forbidden } from './forbidden/forbidden';
 import { Telephone } from './model/telephone.model';
 import { telephoneGuard } from './telephone-guard';
+import { Liststatut } from './liststatut/liststatut';
 
 
 export const routes: Routes = [
@@ -20,7 +21,7 @@ export const routes: Routes = [
 
     ,
     { path: 'app-forbidden', component: Forbidden },
-
+{path:"liststatu",component:Liststatut},
 
     { path: "", redirectTo: "telephoness", pathMatch: "full" }
 

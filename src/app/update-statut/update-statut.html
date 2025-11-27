@@ -1,0 +1,19 @@
+<form>
+  <div [hidden]="!ajout">
+    <label>ID Statut</label>
+    <input type="number" [(ngModel)]="localstatu.idSat" name="idSat" class="form-control w-25"
+      placeholder="ID du statut">
+  </div>
+
+  <div class="mt-2">
+    <label>Nom Statut</label>
+    <input type="text" [(ngModel)]="localstatu.nomSat" name="nomSat" class="form-control"
+      placeholder="Nom du statut...">
+  </div>
+
+  <button class="btn btn-success mt-3" [disabled]="!localstatu.nomSat || (ajout && !localstatu.idSat)"
+    (click)="savestatut()">
+    {{ ajout ? 'Ajouter' : 'Modifier' }}
+  </button>
+
+</form>
